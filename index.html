@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LEGEND — трилогія · Київ → Карпати → Море</title>
+<meta name="description" content="Трилогія LEGEND: три гри в одному всесвіті. IBONARIUM: KYIV — постапокаліптичне виживання, КАРПАТИ — табір-симулятор у горах, МОРЕ МОРЕ — курортне літо в Чорноморську. Безкоштовно, без установки, у браузері.">
+<meta property="og:title" content="LEGEND — трилогія · Київ → Карпати → Море">
+<meta property="og:description" content="Три гри в одному всесвіті. 16-біт, українською, безкоштовно, без установки.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lavandaaudit.github.io/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a14;
+  --bg2:#0c1220;
+  --panel:#101828;
+  --panel2:#141d31;
+  --line:#1f2b45;
+  --text:#e8edf7;
+  --muted:#8b96ad;
+  --p1:#ffb020;      /* Київ — сигнальний */
+  --p1-red:#ff4d4d;
+  --p2:#58c470;      /* Карпати — зелень */
+  --p3:#38d3ea;      /* Море — бірюза */
+  --p3-warm:#ff9d45; /* захід */
+  --acc:#38d3ea;
+  --studio:#ff4da6;  /* IBONARIUM — кислотна рожева */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* ------- сканлайни + вцінь -------
+.scanlines{
+  position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:92vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+  padding:64px 20px 48px;
+  background:
+    radial-gradient(60% 50% at 50% 0%,rgba(56,211,234,.14),transparent 70%),
+    radial-gradient(45% 40% at 85% 85%,rgba(255,176,32,.10),transparent 70%),
+    radial-gradient(45% 40% at 12% 80%,rgba(88,196,112,.10),transparent 70%),
+    var(--bg);
+}
+.hero-badge{
+  font-family:'Press Start 2P',monospace;
+  font-size:10px;letter-spacing:2px;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:10px 14px;border-radius:6px;
+  background:rgba(16,24,40,.6);
+  margin-bottom:28px;
+}
+.hero-badge b{color:var(--acc)}
+.hero h1{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(34px,9vw,72px);
+  letter-spacing:6px;
+  color:#fff;
+  text-shadow:0 0 24px rgba(56,211,234,.45),0 6px 0 rgba(56,211,234,.25);
+  margin-bottom:18px;
+}
+.hero-route{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(10px,3vw,15px);
+  letter-spacing:2px;
+  color:var(--text);
+  margin-bottom:22px;
+}
+.hero-route .r1{color:var(--p1)}
+.hero-route .r2{color:var(--p2)}
+.hero-route .r3{color:var(--p3)}
+.hero-route .arrow{color:var(--muted);margin:0 10px}
+.hero-desc{
+  max-width:620px;color:var(--muted);
+  font-size:16px;margin-bottom:30px;
+}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px;
+}
+.hero-stats span{
+  font-size:12px;font-weight:500;letter-spacing:.5px;
+  color:var(--text);
+  border:1px solid var(--line);background:rgba(16,24,40,.7);
+  padding:8px 14px;border-radius:999px;
+}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:12px 26px;border-radius:10px;
+  font-family:'Rubik',sans-serif;font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-decoration:none;transition:transform .12s ease,filter .12s ease;
+  user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--acc);color:#04202a;border:none;box-shadow:0 0 22px rgba(56,211,234,.35)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+/* ---------- СЕКЦІЇ ---------- */
+section{max-width:1060px;margin:0 auto;padding:64px 20px}
+.sec-head{margin-bottom:36px}
+.sec-kicker{
+  font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:3px;
+  color:var(--acc);margin-bottom:14px;
+}
+.sec-title{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(17px,4.5vw,26px);letter-spacing:2px;color:#fff;line-height:1.7;
+}
+.sec-note{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px}
+/* ---------- МАРШРУТ ---------- */
+.route{
+  display:flex;align-items:center;gap:8px;justify-content:center;
+  margin:-10px auto 40px;flex-wrap:wrap;
+}
+.route a{
+  font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none;
+  padding:10px 14px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(16,24,40,.7);transition:border-color .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.route a:hover{border-color:var(--acc)}
+.route .step1{color:var(--p1)}
+.route .step2{color:var(--p2)}
+.route .step3{color:var(--p3)}
+.route .arr{color:var(--muted);font-size:14px}
+/* ---------- КАРТКИ ІГОР ---------- */
+.cards{display:flex;flex-direction:column;gap:26px}
+.card{
+  position:relative;
+  background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:26px 24px 24px;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--c,#38d3ea);
+  box-shadow:0 0 18px var(--c,#38d3ea);
+}
+.card-top{
+  display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:14px;
+}
+.card-num{
+  font-family:'Press Start 2P',monospace;
+  font-size:34px;color:var(--c);
+  text-shadow:0 0 16px var(--c);
+  line-height:1;padding-top:4px;
+}
+.card-tagline{
+  font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:2px;
+  color:var(--muted);margin-bottom:10px;
+}
+.card h3{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(13px,3.6vw,19px);letter-spacing:1px;
+  color:#fff;line-height:1.8;margin-bottom:6px;
+}
+.card-city{font-size:14px;color:var(--c);font-weight:700;margin-bottom:10px}
+.card-city em{font-style:normal;color:var(--muted);font-weight:400}
+.card p.desc{color:#c3cddf;font-size:15px;max-width:760px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;list-style:none}
+.chips li{
+  font-size:12px;color:var(--text);
+  border:1px solid var(--line);background:rgba(7,10,20,.5);
+  padding:6px 11px;border-radius:999px;white-space:nowrap;
+}
+.card-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-play{
+  background:var(--c);color:#051018;border:none;
+  min-width:170px;
+  box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent);
+}
+.btn-newtab{
+  background:transparent;color:var(--muted);border:1px solid var(--line);
+}
+.btn-newtab:hover{color:var(--text);border-color:var(--muted)}
+.card-vers{
+  position:absolute;right:20px;top:22px;
+  font-size:11px;color:var(--muted);letter-spacing:.5px;
+}
+/* ---------- ПЛАКАТИ ---------- */
+.poster{
+  position:relative;
+  aspect-ratio:16/9;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:18px;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 10px),
+    radial-gradient(80% 120% at 50% 0%,color-mix(in srgb,var(--c,#38d3ea) 12%,transparent),transparent 70%),
+    #0a0f1c;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:box-shadow .15s ease;
+}
+@media(min-width:860px){
+  .poster:hover{box-shadow:0 0 26px color-mix(in srgb,var(--c,#38d3ea) 35%,transparent)}
+}
+@media(max-width:640px){
+  .poster{aspect-ratio:4/3}
+}
+.poster img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  display:none;
+}
+.poster.has-img img{display:block}
+.poster.has-img{border-color:color-mix(in srgb,var(--c,#38d3ea) 45%,var(--line))}
+.poster-tag{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;text-align:center;padding:16px;
+}
+.poster-tag .pt-title{
+  font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:2px;
+  color:var(--c,#38d3ea);line-height:1.8;
+}
+.poster-tag .pt-hint{font-size:12px;color:var(--muted);max-width:340px}
+.poster.has-img .poster-tag{display:none}
+/* ---------- ЯК ГРАТИ ---------- */
+.howto-grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:860px){.howto-grid{grid-template-columns:repeat(3,1fr)}}
+.howto{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 18px;
+}
+.howto h4{
+  font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:1px;
+  margin-bottom:14px;line-height:1.9;
+}
+.howto-1 h4{color:var(--p1)}.howto-2 h4{color:var(--p2)}.howto-3 h4{color:var(--p3)}
+.howto ul{list-style:none}
+.howto li{
+  font-size:13.5px;color:#c3cddf;padding:7px 0;
+  border-bottom:1px dashed var(--line);
+}
+.howto li:last-child{border-bottom:none}
+.howto li b{color:#fff;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:5px;padding:1px 7px;font-size:12px}
+/* ---------- ЗБЕРЕЖЕННЯ ---------- */
+.saves{
+  background:linear-gradient(180deg,rgba(56,211,234,.06),transparent);
+  border:1px solid var(--line);border-radius:16px;padding:24px 22px;
+}
+.saves p{color:#c3cddf;font-size:15px;max-width:820px}
+.saves p+p{margin-top:10px}
+.saves b{color:var(--acc)}
+/* ---------- СТУДІЯ ---------- */
+.studio{
+  display:grid;gap:24px;grid-template-columns:1fr;
+  background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);border-radius:16px;
+  padding:24px;align-items:center;
+}
+@media(min-width:860px){.studio{grid-template-columns:340px 1fr;gap:34px;padding:28px}}
+.studio-logo{
+  position:relative;border:1px solid color-mix(in srgb,var(--studio) 40%,var(--line));
+  border-radius:12px;overflow:hidden;background:#0a0d16;
+  box-shadow:0 0 26px rgba(255,77,166,.18);
+}
+.studio-logo img{display:block;width:100%;height:auto}
+.studio-logo img[hidden]{display:none}
+.studio-logo-fallback{
+  padding:36px 20px;text-align:center;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,77,166,.05) 0 1px,transparent 1px 4px),
+    #0a0d16;
+}
+.slf-main{font-family:'Press Start 2P',monospace;font-size:20px;color:#eceaf2;letter-spacing:2px}
+.slf-sub{font-family:'Press Start 2P',monospace;font-size:12px;color:var(--studio);letter-spacing:5px;margin-top:10px}
+.slf-tag{font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:12px}
+.studio-text p{color:#c3cddf;font-size:15px}
+.studio-text p+p{margin-top:10px}
+.studio-text b{color:#fff}
+.studio-tagline{
+  font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:4px;
+  color:var(--studio);margin-top:16px;
+}
+/* ---------- ФУТЕР ---------- */
+footer{
+  border-top:1px solid var(--line);
+  padding:34px 20px 44px;text-align:center;color:var(--muted);font-size:13px;
+}
+footer .flogo{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--text);letter-spacing:2px;margin-bottom:12px}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+footer a:hover{color:var(--acc);border-color:var(--acc)}
+/* ---------- КОНСОЛЬ (оверлей) ---------- */
+#console{
+  position:fixed;inset:0;z-index:100;
+  background:#000;
+  display:flex;flex-direction:column;
+}
+#console[hidden]{display:none}
+.console-bar{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;
+  background:#0a0f1c;border-bottom:1px solid var(--line);
+  flex:0 0 auto;
+}
+.console-bar button,.console-bar a{
+  font-family:'Rubik',sans-serif;font-size:13px;font-weight:700;
+  min-height:44px;padding:8px 14px;border-radius:8px;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;
+  -webkit-tap-highlight-color:transparent;
+}
+#consoleBack{background:var(--acc);color:#04202a;border:none}
+#consoleFull{background:transparent;color:var(--text);border:1px solid var(--line)}
+#consoleFull:hover{border-color:var(--acc);color:var(--acc)}
+#consoleNewTab{background:transparent;color:var(--muted);border:1px solid var(--line)}
+#consoleNewTab:hover{color:var(--text);border-color:var(--muted)}
+#consoleTitle{
+  flex:1;font-size:13px;color:var(--muted);letter-spacing:.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+}
+#consoleFrame{flex:1;width:100%;border:none;background:#000}
+@media(max-width:520px){
+  #consoleFull{display:none}
+  #consoleTitle{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-badge">IBONARIUM GAMEWORKS · <b>ІГРОВИЙ ВСЕСВІТ</b> · 16-БІТ</div>
+  <h1>LEGEND</h1>
+  <div class="hero-route">
+    <span class="r1">КИЇВ</span><span class="arrow">→</span><span class="r2">КАРПАТИ</span><span class="arrow">→</span><span class="r3">МОРЕ</span>
+  </div>
+  <p class="hero-desc">
+    Три частини однієї великої історії. Віктор Легенд Хоменко і його команда проходять
+    шлях від постапокаліптичного Києва через гірський табір у Карпатах до курортного
+    літа в Чорноморську. Українською, безкоштовно, прямо у браузері — без установки.
+  </p>
+  <div class="hero-stats">
+    <span>3 гри</span><span>1 всесвіт</span><span>Безкоштовно</span><span>Без установки</span><span>Телефон і ПК</span>
+  </div>
+  <div class="hero-cta">
+    <button class="btn btn-main" data-open="legend_v5">ПОЧАТИ З ЧАСТИНИ 1</button>
+    <a class="btn btn-ghost" href="#games">ОГЛЯНУТИ ВСІ ЧАСТИНИ</a>
+  </div>
+</header>
+
+<!-- ================= ІГРИ ================= -->
+<section id="games">
+  <div class="sec-head">
+    <div class="sec-kicker">ОБЕРИ ЧАСТИНУ</div>
+    <h2 class="sec-title">ТРИЛОГІЯ LEGEND</h2>
+    <p class="sec-note">Рекомендований порядок — зверху вниз: кожна частина продовжує попередню, але грати можна з будь-якої.</p>
+  </div>
+
+  <div class="route" aria-label="Рекомендований порядок">
+    <a class="step1" href="#card1">01 КИЇВ</a><span class="arr">→</span>
+    <a class="step2" href="#card2">02 КАРПАТИ</a><span class="arr">→</span>
+    <a class="step3" href="#card3">03 МОРЕ</a>
+  </div>
+
+  <div class="cards">
+
+    <!-- ЧАСТИНА 1 -->
+    <article class="card" id="card1" style="--c:var(--p1)">
+      <div class="card-vers">v3.8 «Підписана карта»</div>
+      <div class="poster" data-open="legend_v5" data-poster="1" role="button" aria-label="Плакат частини 1 — натисніть, щоб грати">
+        <img alt="Плакат — IBONARIUM: KYIV — THE LAST SIGNAL">
+        <div class="poster-tag">
+          <div class="pt-title">ПЛАКАТ ЧАСТИНИ 1</div>
+          <div class="pt-hint">поклади файл <b>1.jpg</b> поруч з index.html — і він з'явиться тут</div>
+        </div>
+      </div>
+      <div class="card-top">
+        <div class="card-num">01</div>
+        <div>
+          <div class="card-tagline">ЧАСТИНА 1 · ПОСТАПОКАЛІПСИС · OPEN WORLD SURVIVAL</div>
+          <h3>IBONARIUM: KYIV — THE LAST SIGNAL</h3>
+          <div class="card-city">Київ <em>· виживання · 28 районів</em></div>
+        </div>
+      </div>
+      <p class="desc">
+        Віктор Легенд Хоменко виживає в покинутому Києві: заражені, повітряні атаки, голод.
+        Досліджуйте 28 районів — від Оболоні до Троєщини, спускайтесь у метро-лабіринти,
+        тримайте безпечну базу ВВ13 · КПІ та шукайте «останній сигнал».
+      </p>
+      <ul class="chips">
+        <li>28 районів Києва</li><li>Метро: 8 станцій</li><li>6 моделей авто + АЗС</li>
+        <li>Квест «Недоставлені»: 26 листів</li><li>Радіо 103.1 «Нічна Голосна»</li>
+        <li>Меч · гвинтівка · гранати</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-play" data-open="legend_v5">ГРАТИ</button>
+        <a class="btn btn-newtab" href="https://lavandaaudit.github.io/legend_v5/" target="_blank" rel="noopener">У НОВІЙ ВКЛАДЦІ</a>
+      </div>
+    </article>
+
+    <!-- ЧАСТИНА 2 -->
+    <article class="card" id="card2" style="--c:var(--p2)">
+      <div class="card-vers">v2.4 «ФІНАЛ — ВЕРШИНА»</div>
+      <div class="poster" data-open="legend2_v2" data-poster="2" role="button" aria-label="Плакат частини 2 — натисніть, щоб грати">
+        <img alt="Плакат — VIKTOR LEGEND 2: КАРПАТИ">
+        <div class="poster-tag">
+          <div class="pt-title">ПЛАКАТ ЧАСТИНИ 2</div>
+          <div class="pt-hint">поклади файл <b>2.jpg</b> поруч з index.html — і він з'явиться тут</div>
+        </div>
+      </div>
+      <div class="card-top">
+        <div class="card-num">02</div>
+        <div>
+          <div class="card-tagline">ЧАСТИНА 2 · ГІРСЬКИЙ ТАБІР · TABOR SURVIVAL</div>
+          <h3>VIKTOR LEGEND 2: КАРПАТИ</h3>
+          <div class="card-city">Карпати <em>· група з 5 героїв · табір</em></div>
+        </div>
+      </div>
+      <p class="desc">
+        Після Києва ЛЕГЕНДА зібрав свою п'ятірку — TOXIC, PABLO, DIIN, ROCK — і поїхав у гори
+        починати нове життя. Полонини, річка Черемош, три села, скелі Довбуша і хребет Піп-Іван.
+        Будуйте табір, крафтіть і готуйте, ловіть рибу, збирайте гриби й ягоди та шукайте
+        7 артефактів Довбуша — від сонця до хуртовини.
+      </p>
+      <ul class="chips">
+        <li>Група: 5 героїв</li><li>Табір і будівництво</li><li>Крафт і готування</li>
+        <li>7 артефактів Довбуша</li><li>Погода: від сонця до хуртовини</li><li>Рибалка · фото</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-play" data-open="legend2_v2">ГРАТИ</button>
+        <a class="btn btn-newtab" href="https://lavandaaudit.github.io/legend2_v2/" target="_blank" rel="noopener">У НОВІЙ ВКЛАДЦІ</a>
+      </div>
+    </article>
+
+    <!-- ЧАСТИНА 3 -->
+    <article class="card" id="card3" style="--c:var(--p3)">
+      <div class="card-vers">v1.0 «МОРЕ МОРЕ»</div>
+      <div class="poster" data-open="legend_3_v1" data-poster="3" role="button" aria-label="Плакат частини 3 — натисніть, щоб грати">
+        <img alt="Плакат — LEGEND 3 «МОРЕ МОРЕ»">
+        <div class="poster-tag">
+          <div class="pt-title">ПЛАКАТ ЧАСТИНИ 3</div>
+          <div class="pt-hint">поклади файл <b>3.jpg</b> поруч з index.html — і він з'явиться тут</div>
+        </div>
+      </div>
+      <div class="card-top">
+        <div class="card-num">03</div>
+        <div>
+          <div class="card-tagline">ЧАСТИНА 3 · КУРОРТНЕ ЛІТО · МІСТО + ПЛЯЖ + ПОРТ</div>
+          <h3>LEGEND 3 «МОРЕ МОРЕ»</h3>
+          <div class="card-city">Чорноморськ <em>· 30 днів літа · каса ₴100 000</em></div>
+        </div>
+      </div>
+      <p class="desc">
+        П'ятірка приїжджає до Чорноморська на 30 днів літа зі спільною касою.
+        Орендуйте квартиру у ріелтора Віри, ловіть таксі «Чорноморець» 680-0, грайте
+        у букмекері АПЛ та в покер, тримайте бік порту — «Портові» й «Бронкові» самі себе
+        не бояться. Купіть авто на авторинку «АВТОМОРЕ», заправляйтесь на 4 АЗС
+        міста й фарбуйте його в тюнінг-гаражі.
+      </p>
+      <ul class="chips">
+        <li>Квартира-база: оренда 30 днів</li><li>Таксі + маршрутка №7</li>
+        <li>Букмекер АПЛ · покер</li><li>Авто: авторинок · 4 АЗС · тюнінг</li>
+        <li>27 квестів: робота · детектив · жах</li><li>Банди: «Портові» і «Бронкові»</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-play" data-open="legend_3_v1">ГРАТИ</button>
+        <a class="btn btn-newtab" href="https://lavandaaudit.github.io/legend_3_v1/" target="_blank" rel="noopener">У НОВІЙ ВКЛАДЦІ</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= ЯК ГРАТИ ================= -->
+<section id="howto">
+  <div class="sec-head">
+    <div class="sec-kicker">ЯК ГРАТИ</div>
+    <h2 class="sec-title">КЕРУВАННЯ</h2>
+    <p class="sec-note">Частина 3 заточена під телефон: усі дії — екранними кнопками. Частини 1–2 мають повне клавіатурне керування для ПК.</p>
+  </div>
+  <div class="howto-grid">
+    <div class="howto howto-1">
+      <h4>ЧАСТИНА 1 · КИЇВ</h4>
+      <ul>
+        <li><b>WASD</b> рух · <b>SHIFT</b> біг</li>
+        <li><b>E</b> взаємодія (двері, предмети)</li>
+        <li><b>SPACE</b> меч · <b>X</b> гвинтівка · <b>G</b> граната</li>
+        <li><b>H</b> аптечка · <b>F</b> ліхтар</li>
+        <li><b>M</b> рюкзак і крафт · <b>TAB</b> карта · <b>ESC</b> пауза</li>
+      </ul>
+    </div>
+    <div class="howto howto-2">
+      <h4>ЧАСТИНА 2 · КАРПАТИ</h4>
+      <ul>
+        <li><b>WASD</b>/<b>стрілки</b> рух · <b>SHIFT</b> біг</li>
+        <li><b>E</b> дія · <b>M</b> багаж і крафт · <b>TAB</b> карта</li>
+        <li><b>Q</b> гулянка · <b>R</b> ГУКАТИ · <b>B</b> табір</li>
+        <li><b>1–4</b> їсти · пити · спати · відпочити</li>
+        <li><b>J</b> журнал · <b>G</b> група · <b>T</b> мандрівки</li>
+      </ul>
+    </div>
+    <div class="howto howto-3">
+      <h4>ЧАСТИНА 3 · МОРЕ МОРЕ</h4>
+      <ul>
+        <li>Все — тач-кнопками на екрані</li>
+        <li><b>E ДІЯ</b> говорити і взаємодіяти</li>
+        <li><b>БИТКА</b> · <b>ГУЛЯНКА</b> · <b>СВІТЛО</b> · <b>КАРТА</b></li>
+        <li>Покер: <b>ПАС / КОЛ / РАЙЗ / ВА-БАНК</b></li>
+        <li>Рух — кнопками зліва, дії — справа</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЗБЕРЕЖЕННЯ ================= -->
+<section id="saves">
+  <div class="sec-head">
+    <div class="sec-kicker">ЗБЕРЕЖЕННЯ</div>
+    <h2 class="sec-title">ПРОГРЕС НЕ ВТРАЧАЄТЬСЯ</h2>
+  </div>
+  <div class="saves">
+    <p>
+      Усі три гри зберігають прогрес <b>автоматично</b> — у пам'ять вашого браузера
+      (localStorage). Збереження прив'язані до сайту lavandaaudit.github.io, тож неважливо,
+      запускаєте ви гру з цієї сторінки чи окремо — <b>це одні й ті ж збереження</b>.
+    </p>
+    <p>
+      Щоб не втратити прогрес: не чистіть дані сайту в налаштуваннях браузера і грайте
+      на одному пристрої. Кнопка «У новій вкладці» відкриває ту саму гру з тими самими збереженнями.
+    </p>
+  </div>
+</section>
+
+<!-- ================= СТУДІЯ ================= -->
+<section id="studio">
+  <div class="sec-head">
+    <div class="sec-kicker">СТУДІЯ</div>
+    <h2 class="sec-title">ХТО ЦЕ ВСЕ ЗРОБИВ</h2>
+  </div>
+  <div class="studio">
+    <div class="studio-logo">
+      <img src="logo.jpg" alt="Логотип IBONARIUM GAMEWORKS"
+           onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <div class="studio-logo-fallback" hidden>
+        <div class="slf-main">IBONARIUM</div>
+        <div class="slf-sub">GAMEWORKS</div>
+        <div class="slf-tag">PLAY • EXPLORE • SURVIVE</div>
+      </div>
+    </div>
+    <div class="studio-text">
+      <p>
+        <b>IBONARIUM GAMEWORKS</b> — незалежна українська студія ігор. Ми робимо
+        16-бітові пригоди рідною мовою: відкриті світи, живі персонажі та історії,
+        у які хочеться повертатись. Жодних установок, реєстрацій і платежів —
+        відкрив у браузері на телефоні чи ПК і граєш.
+      </p>
+      <p>
+        Наш перший великий проєкт — <b>трилогія LEGEND</b>: постапокаліптичний Київ,
+        гірський табір у Карпатах і курортне літо в Чорноморську. Три гри, один всесвіт,
+        велика подорож Україною — і це лише початок.
+      </p>
+      <div class="studio-tagline">PLAY • EXPLORE • SURVIVE</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">LEGEND · TRILOGY</div>
+  <p>
+    Київ → Карпати → Море · три частини на одному сайті ·
+    <a href="https://lavandaaudit.github.io/legend_v5/" target="_blank" rel="noopener">Частина 1</a> ·
+    <a href="https://lavandaaudit.github.io/legend2_v2/" target="_blank" rel="noopener">Частина 2</a> ·
+    <a href="https://lavandaaudit.github.io/legend_3_v1/" target="_blank" rel="noopener">Частина 3</a>
+  </p>
+  <p style="margin-top:10px">16-біт · українською · безкоштовно · без установки</p>
+  <p style="margin-top:16px;font-size:11px;letter-spacing:1px;color:#5f6a80">
+    © IBONARIUM GAMEWORKS · LAVANDA AUDIT IBONARIUM COSMO DYNAMICS LAB LIVE
+  </p>
+</footer>
+
+<!-- ================= КОНСОЛЬ ================= -->
+<div id="console" hidden role="dialog" aria-label="Ігрова консоль">
+  <div class="console-bar">
+    <button id="consoleBack" type="button">← НАЗАД</button>
+    <span id="consoleTitle"></span>
+    <button id="consoleFull" type="button">ПОВНИЙ ЕКРАН</button>
+    <a id="consoleNewTab" href="#" target="_blank" rel="noopener">НОВА ВКЛАДКА</a>
+  </div>
+  <iframe id="consoleFrame" title="Гра LEGEND" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var GAMES = {
+    legend_v5: {
+      url: "https://lavandaaudit.github.io/legend_v5/",
+      title: "Частина 1 · IBONARIUM: KYIV — THE LAST SIGNAL"
+    },
+    legend2_v2: {
+      url: "https://lavandaaudit.github.io/legend2_v2/",
+      title: "Частина 2 · VIKTOR LEGEND: КАРПАТИ — ФІНАЛ «ВЕРШИНА»"
+    },
+    legend_3_v1: {
+      url: "https://lavandaaudit.github.io/legend_3_v1/",
+      title: "Частина 3 · LEGEND «МОРЕ МОРЕ» — Чорноморськ"
+    }
+  };
+
+  var consoleEl   = document.getElementById("console");
+  var frame       = document.getElementById("consoleFrame");
+  var titleEl     = document.getElementById("consoleTitle");
+  var backBtn     = document.getElementById("consoleBack");
+  var fullBtn     = document.getElementById("consoleFull");
+  var newTabLink  = document.getElementById("consoleNewTab");
+  var current     = null;
+
+  function openConsole(key){
+    var game = GAMES[key];
+    if(!game) return;
+    current = key;
+    titleEl.textContent = game.title;
+    newTabLink.href = game.url;
+    /* iframe створюється тільки зараз — до цього 0 КБ навантаження */
+    frame.src = game.url;
+    consoleEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    try{
+      var u = new URL(window.location.href);
+      u.search = "?game=" + key;
+      history.pushState({game:key}, "", u);
+    }catch(e){}
+  }
+
+  function closeConsole(){
+    if(consoleEl.hidden) return;
+    consoleEl.hidden = true;
+    document.body.style.overflow = "";
+    /* знищуємо гру з пам'яті — нічого не висить у фоні */
+    frame.src = "about:blank";
+    current = null;
+    if(history.state && history.state.game){
+      history.back();
+    }
+  }
+
+  document.querySelectorAll("[data-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      openConsole(btn.getAttribute("data-open"));
+    });
+  });
+
+  backBtn.addEventListener("click", closeConsole);
+
+  fullBtn.addEventListener("click", function(){
+    if(document.fullscreenElement){
+      document.exitFullscreen();
+    }else if(consoleEl.requestFullscreen){
+      consoleEl.requestFullscreen();
+    }
+  });
+
+  window.addEventListener("popstate", function(){
+    if(!consoleEl.hidden && !history.state){
+      consoleEl.hidden = true;
+      document.body.style.overflow = "";
+      frame.src = "about:blank";
+      current = null;
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !consoleEl.hidden && !document.fullscreenElement){
+      closeConsole();
+    }
+  });
+
+  /* ПЛАКАТИ: 1.jpg · 2.jpg · 3.jpg у корені сайту.
+     Шукаю по черзі розширення — тож підійде і .jpeg, і великі літери.
+     Якщо файл ще не завантажено — лишається заглушка з підказкою. */
+  (function(){
+    var exts = ["jpg","jpeg","JPG","JPEG","png","webp"];
+    document.querySelectorAll(".poster").forEach(function(p){
+      var n    = p.getAttribute("data-poster");
+      var img  = p.querySelector("img");
+      var i    = 0;
+      (function tryNext(){
+        if(i >= exts.length) return;
+        var probe = new Image();
+        probe.onload = function(){
+          img.src = n + "." + exts[i];
+          p.classList.add("has-img");
+        };
+        probe.onerror = function(){ i++; tryNext(); };
+        probe.src = n + "." + exts[i];
+      })();
+    });
+  })();
+
+  /* прямий лінк: /?game=legend_3_v1 — відкриє хаб одразу з грою в консолі */
+  var wanted = new URLSearchParams(window.location.search).get("game");
+  if(wanted && GAMES[wanted]){
+    openConsole(wanted);
+    history.replaceState({game:wanted}, "", window.location.href);
+  }
+})();
+</script>
+</body>
+</html>
