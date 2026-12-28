@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>LEGEND — трилогія · Київ → Карпати → Море</title>
-<meta name="description" content="Трилогія LEGEND: три гри в одному всесвіті. IBONARIUM: KYIV — постапокаліптичне виживання, КАРПАТИ — табір-симулятор у горах, МОРЕ МОРЕ — курортне літо в Чорноморську. Безкоштовно, без установки, у браузері.">
-<meta property="og:title" content="LEGEND — трилогія · Київ → Карпати → Море">
-<meta property="og:description" content="Три гри в одному всесвіті. 16-біт, українською, безкоштовно, без установки.">
+<title>LEGEND — сага · Київ → Карпати → Море → Космос</title>
+<meta name="description" content="Сага LEGEND: чотири гри в одному всесвіті. IBONARIUM: KYIV — постапокаліптичне виживання, КАРПАТИ — табір-симулятор у горах, МОРЕ МОРЕ — курортне літо в Чорноморську, LEGEND.SPACE — відкритий космос. Безкоштовно, без установки, у браузері.">
+<meta property="og:title" content="LEGEND — сага · Київ → Карпати → Море → Космос">
+<meta property="og:description" content="Чотири гри в одному всесвіті. 16-біт, українською, безкоштовно, без установки.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://lavandaaudit.github.io/logo.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,7 @@
   --p2:#58c470;      /* Карпати — зелень */
   --p3:#38d3ea;      /* Море — бірюза */
   --p3-warm:#ff9d45; /* захід */
+  --p4:#9d6bff;      /* Космос — фіолет */
   --acc:#38d3ea;
   --studio:#ff4da6;  /* IBONARIUM — кислотна рожева */
 }
@@ -86,6 +87,7 @@ body{
 .hero-route .r1{color:var(--p1)}
 .hero-route .r2{color:var(--p2)}
 .hero-route .r3{color:var(--p3)}
+.hero-route .r4{color:var(--p4)}
 .hero-route .arrow{color:var(--muted);margin:0 10px}
 .hero-desc{
   max-width:620px;color:var(--muted);
@@ -139,6 +141,7 @@ section{max-width:1060px;margin:0 auto;padding:64px 20px}
 .route .step1{color:var(--p1)}
 .route .step2{color:var(--p2)}
 .route .step3{color:var(--p3)}
+.route .step4{color:var(--p4)}
 .route .arr{color:var(--muted);font-size:14px}
 /* ---------- КАРТКИ ІГОР ---------- */
 .cards{display:flex;flex-direction:column;gap:26px}
@@ -199,6 +202,8 @@ section{max-width:1060px;margin:0 auto;padding:64px 20px}
 /* ---------- ПЛАКАТИ ---------- */
 .poster{
   position:relative;
+  display:block;
+  text-decoration:none;
   aspect-ratio:16/9;
   border:1px solid var(--line);
   border-radius:12px;
@@ -238,7 +243,7 @@ section{max-width:1060px;margin:0 auto;padding:64px 20px}
 .poster.has-img .poster-tag{display:none}
 /* ---------- ЯК ГРАТИ ---------- */
 .howto-grid{display:grid;gap:18px;grid-template-columns:1fr}
-@media(min-width:860px){.howto-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.howto-grid{grid-template-columns:repeat(2,1fr)}}
 .howto{
   background:var(--panel);border:1px solid var(--line);border-radius:14px;
   padding:20px 18px;
@@ -247,7 +252,7 @@ section{max-width:1060px;margin:0 auto;padding:64px 20px}
   font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:1px;
   margin-bottom:14px;line-height:1.9;
 }
-.howto-1 h4{color:var(--p1)}.howto-2 h4{color:var(--p2)}.howto-3 h4{color:var(--p3)}
+.howto-1 h4{color:var(--p1)}.howto-2 h4{color:var(--p2)}.howto-3 h4{color:var(--p3)}.howto-4 h4{color:var(--p4)}
 .howto ul{list-style:none}
 .howto li{
   font-size:13.5px;color:#c3cddf;padding:7px 0;
@@ -346,15 +351,16 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
   <div class="hero-badge">IBONARIUM GAMEWORKS · <b>ІГРОВИЙ ВСЕСВІТ</b> · 16-БІТ</div>
   <h1>LEGEND</h1>
   <div class="hero-route">
-    <span class="r1">КИЇВ</span><span class="arrow">→</span><span class="r2">КАРПАТИ</span><span class="arrow">→</span><span class="r3">МОРЕ</span>
+    <span class="r1">КИЇВ</span><span class="arrow">→</span><span class="r2">КАРПАТИ</span><span class="arrow">→</span><span class="r3">МОРЕ</span><span class="arrow">→</span><span class="r4">КОСМОС</span>
   </div>
   <p class="hero-desc">
-    Три частини однієї великої історії. Віктор Легенд Хоменко і його команда проходять
-    шлях від постапокаліптичного Києва через гірський табір у Карпатах до курортного
-    літа в Чорноморську. Українською, безкоштовно, прямо у браузері — без установки.
+    Чотири частини однієї великої історії. Віктор Легенд Хоменко і його команда проходять
+    шлях від постапокаліптичного Києва через гірський табір у Карпатах і курортне літо
+    в Чорноморську — а потім піднімаються до зірок. Українською, безкоштовно, прямо
+    у браузері — без установки.
   </p>
   <div class="hero-stats">
-    <span>3 гри</span><span>1 всесвіт</span><span>Безкоштовно</span><span>Без установки</span><span>Телефон і ПК</span>
+    <span>4 гри</span><span>1 всесвіт</span><span>Безкоштовно</span><span>Без установки</span><span>Телефон і ПК</span>
   </div>
   <div class="hero-cta">
     <button class="btn btn-main" data-open="legend_v5">ПОЧАТИ З ЧАСТИНИ 1</button>
@@ -366,14 +372,15 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
 <section id="games">
   <div class="sec-head">
     <div class="sec-kicker">ОБЕРИ ЧАСТИНУ</div>
-    <h2 class="sec-title">ТРИЛОГІЯ LEGEND</h2>
-    <p class="sec-note">Рекомендований порядок — зверху вниз: кожна частина продовжує попередню, але грати можна з будь-якої.</p>
+    <h2 class="sec-title">САГА LEGEND</h2>
+    <p class="sec-note">Рекомендований порядок — зверху вниз: кожна частина продовжує попередню, але грати можна з будь-якої. Частина 4 відкривається у новій вкладці.</p>
   </div>
 
   <div class="route" aria-label="Рекомендований порядок">
     <a class="step1" href="#card1">01 КИЇВ</a><span class="arr">→</span>
     <a class="step2" href="#card2">02 КАРПАТИ</a><span class="arr">→</span>
-    <a class="step3" href="#card3">03 МОРЕ</a>
+    <a class="step3" href="#card3">03 МОРЕ</a><span class="arr">→</span>
+    <a class="step4" href="#card4">04 КОСМОС</a>
   </div>
 
   <div class="cards">
@@ -482,6 +489,40 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
       </div>
     </article>
 
+    <!-- ЧАСТИНА 4 -->
+    <article class="card" id="card4" style="--c:var(--p4)">
+      <div class="card-vers">v4 «КАБІНА ВІД ПЕРШОЇ ОСОБИ»</div>
+      <a class="poster" data-poster="4" href="https://lavandaaudit.github.io/legend.space/" target="_blank" rel="noopener" aria-label="Плакат частини 4 — натисніть, щоб відкрити гру у новій вкладці">
+        <img alt="Плакат — LEGEND.SPACE — космічна сага рейнджера">
+        <div class="poster-tag">
+          <div class="pt-title">ПЛАКАТ ЧАСТИНИ 4</div>
+          <div class="pt-hint">поклади файл <b>4.jpg</b> поруч з index.html — і він з'явиться тут</div>
+        </div>
+      </a>
+      <div class="card-top">
+        <div class="card-num">04</div>
+        <div>
+          <div class="card-tagline">ЧАСТИНА 4 · ВІДКРИТИЙ КОСМОС · SPACE SAGA</div>
+          <h3>LEGEND.SPACE — КОСМІЧНА САГА РЕЙНДЖЕРА</h3>
+          <div class="card-city">Космос <em>· 13 галактик · 74 світи</em></div>
+        </div>
+      </div>
+      <p class="desc">
+        Земля зникла з усіх карт — і п'ятірка піднімається до зірок. Кабіна корабля
+        «Веспер» від першої особи: тяга, форсаж і гіпстрибки між 13 галактиками
+        та 74 світами. Сідайте на планети, торгуйте з портами, купуйте нові кораблі
+        й збирайте 7 Зоряних Ключів — дорогу до Загубленої Землі. Міські квести,
+        флот, таксі, лінія НАСА та таємні інституції чекають.
+      </p>
+      <ul class="chips">
+        <li>Кабіна від першої особи</li><li>7 Зоряних Ключів</li><li>Корабель «Веспер»</li>
+        <li>Посадки й торгівля</li><li>Флот · таксі · лінія НАСА</li><li>Загублена Земля</li>
+      </ul>
+      <div class="card-actions">
+        <a class="btn btn-play" href="https://lavandaaudit.github.io/legend.space/" target="_blank" rel="noopener">ГРАТИ У НОВІЙ ВКЛАДЦІ</a>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -490,7 +531,7 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
   <div class="sec-head">
     <div class="sec-kicker">ЯК ГРАТИ</div>
     <h2 class="sec-title">КЕРУВАННЯ</h2>
-    <p class="sec-note">Частина 3 заточена під телефон: усі дії — екранними кнопками. Частини 1–2 мають повне клавіатурне керування для ПК.</p>
+    <p class="sec-note">Частина 3 заточена під телефон: усі дії — екранними кнопками. Частини 1, 2 і 4 мають повне клавіатурне керування для ПК.</p>
   </div>
   <div class="howto-grid">
     <div class="howto howto-1">
@@ -523,6 +564,16 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
         <li>Рух — кнопками зліва, дії — справа</li>
       </ul>
     </div>
+    <div class="howto howto-4">
+      <h4>ЧАСТИНА 4 · КОСМОС</h4>
+      <ul>
+        <li><b>W</b> тяга · <b>МИШКА</b> курс · <b>SHIFT</b> форсаж</li>
+        <li><b>ПРОБІЛ</b> вогонь · <b>E</b> дія · <b>R</b> автопілот</li>
+        <li><b>V</b> кабіна/зовні · <b>M</b> мапа · <b>P</b> телефон</li>
+        <li><b>T</b> торгівля · <b>U</b> корабель · <b>G</b> меч</li>
+        <li><b>ESC</b> меню · пауза · налаштування</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -534,7 +585,7 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
   </div>
   <div class="saves">
     <p>
-      Усі три гри зберігають прогрес <b>автоматично</b> — у пам'ять вашого браузера
+      Усі чотири гри зберігають прогрес <b>автоматично</b> — у пам'ять вашого браузера
       (localStorage). Збереження прив'язані до сайту lavandaaudit.github.io, тож неважливо,
       запускаєте ви гру з цієї сторінки чи окремо — <b>це одні й ті ж збереження</b>.
     </p>
@@ -569,9 +620,10 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
         відкрив у браузері на телефоні чи ПК і граєш.
       </p>
       <p>
-        Наш перший великий проєкт — <b>трилогія LEGEND</b>: постапокаліптичний Київ,
-        гірський табір у Карпатах і курортне літо в Чорноморську. Три гри, один всесвіт,
-        велика подорож Україною — і це лише початок.
+        Наш перший великий проєкт — <b>сага LEGEND</b>: постапокаліптичний Київ,
+        гірський табір у Карпатах, курортне літо в Чорноморську — і відкритий космос
+        <b>LEGEND.SPACE</b>. Чотири гри, один всесвіт, велика подорож від рідного
+        міста до далеких галактик — і це лише початок.
       </p>
       <div class="studio-tagline">PLAY • EXPLORE • SURVIVE</div>
     </div>
@@ -579,12 +631,13 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
 </section>
 
 <footer>
-  <div class="flogo">LEGEND · TRILOGY</div>
+  <div class="flogo">LEGEND · SAGA</div>
   <p>
-    Київ → Карпати → Море · три частини на одному сайті ·
+    Київ → Карпати → Море → Космос · чотири частини на одному сайті ·
     <a href="https://lavandaaudit.github.io/legend_v5/" target="_blank" rel="noopener">Частина 1</a> ·
     <a href="https://lavandaaudit.github.io/legend2_v2/" target="_blank" rel="noopener">Частина 2</a> ·
-    <a href="https://lavandaaudit.github.io/legend_3_v1/" target="_blank" rel="noopener">Частина 3</a>
+    <a href="https://lavandaaudit.github.io/legend_3_v1/" target="_blank" rel="noopener">Частина 3</a> ·
+    <a href="https://lavandaaudit.github.io/legend.space/" target="_blank" rel="noopener">Частина 4</a>
   </p>
   <p style="margin-top:10px">16-біт · українською · безкоштовно · без установки</p>
   <p style="margin-top:16px;font-size:11px;letter-spacing:1px;color:#5f6a80">
