@@ -191,10 +191,6 @@ section{max-width:1060px;margin:0 auto;padding:64px 20px}
   min-width:170px;
   box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent);
 }
-.btn-newtab{
-  background:transparent;color:var(--muted);border:1px solid var(--line);
-}
-.btn-newtab:hover{color:var(--text);border-color:var(--muted)}
 .card-vers{
   position:absolute;right:20px;top:22px;
   font-size:11px;color:var(--muted);letter-spacing:.5px;
@@ -307,39 +303,6 @@ footer{
 footer .flogo{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--text);letter-spacing:2px;margin-bottom:12px}
 footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
 footer a:hover{color:var(--acc);border-color:var(--acc)}
-/* ---------- КОНСОЛЬ (оверлей) ---------- */
-#console{
-  position:fixed;inset:0;z-index:100;
-  background:#000;
-  display:flex;flex-direction:column;
-}
-#console[hidden]{display:none}
-.console-bar{
-  display:flex;align-items:center;gap:10px;
-  padding:8px 12px;
-  background:#0a0f1c;border-bottom:1px solid var(--line);
-  flex:0 0 auto;
-}
-.console-bar button,.console-bar a{
-  font-family:'Rubik',sans-serif;font-size:13px;font-weight:700;
-  min-height:44px;padding:8px 14px;border-radius:8px;cursor:pointer;
-  text-decoration:none;display:inline-flex;align-items:center;
-  -webkit-tap-highlight-color:transparent;
-}
-#consoleBack{background:var(--acc);color:#04202a;border:none}
-#consoleFull{background:transparent;color:var(--text);border:1px solid var(--line)}
-#consoleFull:hover{border-color:var(--acc);color:var(--acc)}
-#consoleNewTab{background:transparent;color:var(--muted);border:1px solid var(--line)}
-#consoleNewTab:hover{color:var(--text);border-color:var(--muted)}
-#consoleTitle{
-  flex:1;font-size:13px;color:var(--muted);letter-spacing:.5px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
-}
-#consoleFrame{flex:1;width:100%;border:none;background:#000}
-@media(max-width:520px){
-  #consoleFull{display:none}
-  #consoleTitle{font-size:11px}
-}
 </style>
 </head>
 <body>
@@ -363,7 +326,7 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
     <span>4 гри</span><span>1 всесвіт</span><span>Безкоштовно</span><span>Без установки</span><span>Телефон і ПК</span>
   </div>
   <div class="hero-cta">
-    <button class="btn btn-main" data-open="legend_v5">ПОЧАТИ З ЧАСТИНИ 1</button>
+    <a class="btn btn-main" href="https://lavandaaudit.github.io/legend_v5/" target="_blank" rel="noopener">ПОЧАТИ З ЧАСТИНИ 1</a>
     <a class="btn btn-ghost" href="#games">ОГЛЯНУТИ ВСІ ЧАСТИНИ</a>
   </div>
 </header>
@@ -373,7 +336,7 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
   <div class="sec-head">
     <div class="sec-kicker">ОБЕРИ ЧАСТИНУ</div>
     <h2 class="sec-title">САГА LEGEND</h2>
-    <p class="sec-note">Рекомендований порядок — зверху вниз: кожна частина продовжує попередню, але грати можна з будь-якої. Частина 4 відкривається у новій вкладці.</p>
+    <p class="sec-note">Рекомендований порядок — зверху вниз: кожна частина продовжує попередню, але грати можна з будь-якої. Усі ігри відкриваються у новій вкладці.</p>
   </div>
 
   <div class="route" aria-label="Рекомендований порядок">
@@ -388,13 +351,13 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
     <!-- ЧАСТИНА 1 -->
     <article class="card" id="card1" style="--c:var(--p1)">
       <div class="card-vers">v3.8 «Підписана карта»</div>
-      <div class="poster" data-open="legend_v5" data-poster="1" role="button" aria-label="Плакат частини 1 — натисніть, щоб грати">
+      <a class="poster" data-poster="1" href="https://lavandaaudit.github.io/legend_v5/" target="_blank" rel="noopener" aria-label="Плакат частини 1 — натисніть, щоб відкрити гру у новій вкладці">
         <img alt="Плакат — IBONARIUM: KYIV — THE LAST SIGNAL">
         <div class="poster-tag">
           <div class="pt-title">ПЛАКАТ ЧАСТИНИ 1</div>
           <div class="pt-hint">поклади файл <b>1.jpg</b> поруч з index.html — і він з'явиться тут</div>
         </div>
-      </div>
+      </a>
       <div class="card-top">
         <div class="card-num">01</div>
         <div>
@@ -414,21 +377,20 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
         <li>Меч · гвинтівка · гранати</li>
       </ul>
       <div class="card-actions">
-        <button class="btn btn-play" data-open="legend">ГРАТИ</button>
-        <a class="btn btn-newtab" href="https://lavandaaudit.github.io/legend/" target="_blank" rel="noopener">У НОВІЙ ВКЛАДЦІ</a>
+        <a class="btn btn-play" href="https://lavandaaudit.github.io/legend_v5/" target="_blank" rel="noopener">ГРАТИ У НОВІЙ ВКЛАДЦІ</a>
       </div>
     </article>
 
     <!-- ЧАСТИНА 2 -->
     <article class="card" id="card2" style="--c:var(--p2)">
       <div class="card-vers">v2.4 «ФІНАЛ — ВЕРШИНА»</div>
-      <div class="poster" data-open="legend2_v2" data-poster="2" role="button" aria-label="Плакат частини 2 — натисніть, щоб грати">
+      <a class="poster" data-poster="2" href="https://lavandaaudit.github.io/legend2_v2/" target="_blank" rel="noopener" aria-label="Плакат частини 2 — натисніть, щоб відкрити гру у новій вкладці">
         <img alt="Плакат — VIKTOR LEGEND 2: КАРПАТИ">
         <div class="poster-tag">
           <div class="pt-title">ПЛАКАТ ЧАСТИНИ 2</div>
           <div class="pt-hint">поклади файл <b>2.jpg</b> поруч з index.html — і він з'явиться тут</div>
         </div>
-      </div>
+      </a>
       <div class="card-top">
         <div class="card-num">02</div>
         <div>
@@ -448,21 +410,20 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
         <li>7 артефактів Довбуша</li><li>Погода: від сонця до хуртовини</li><li>Рибалка · фото</li>
       </ul>
       <div class="card-actions">
-        <button class="btn btn-play" data-open="legend2_v2">ГРАТИ</button>
-        <a class="btn btn-newtab" href="https://lavandaaudit.github.io/legend2_v2/" target="_blank" rel="noopener">У НОВІЙ ВКЛАДЦІ</a>
+        <a class="btn btn-play" href="https://lavandaaudit.github.io/legend2_v2/" target="_blank" rel="noopener">ГРАТИ У НОВІЙ ВКЛАДЦІ</a>
       </div>
     </article>
 
     <!-- ЧАСТИНА 3 -->
     <article class="card" id="card3" style="--c:var(--p3)">
       <div class="card-vers">v1.0 «МОРЕ МОРЕ»</div>
-      <div class="poster" data-open="legend_3_v1" data-poster="3" role="button" aria-label="Плакат частини 3 — натисніть, щоб грати">
+      <a class="poster" data-poster="3" href="https://lavandaaudit.github.io/legend_3_v1/" target="_blank" rel="noopener" aria-label="Плакат частини 3 — натисніть, щоб відкрити гру у новій вкладці">
         <img alt="Плакат — LEGEND 3 «МОРЕ МОРЕ»">
         <div class="poster-tag">
           <div class="pt-title">ПЛАКАТ ЧАСТИНИ 3</div>
           <div class="pt-hint">поклади файл <b>3.jpg</b> поруч з index.html — і він з'явиться тут</div>
         </div>
-      </div>
+      </a>
       <div class="card-top">
         <div class="card-num">03</div>
         <div>
@@ -484,8 +445,7 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
         <li>27 квестів: робота · детектив · жах</li><li>Банди: «Портові» і «Бронкові»</li>
       </ul>
       <div class="card-actions">
-        <button class="btn btn-play" data-open="legend_3_v1">ГРАТИ</button>
-        <a class="btn btn-newtab" href="https://lavandaaudit.github.io/legend_3_v1/" target="_blank" rel="noopener">У НОВІЙ ВКЛАДЦІ</a>
+        <a class="btn btn-play" href="https://lavandaaudit.github.io/legend_3_v1/" target="_blank" rel="noopener">ГРАТИ У НОВІЙ ВКЛАДЦІ</a>
       </div>
     </article>
 
@@ -591,7 +551,8 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
     </p>
     <p>
       Щоб не втратити прогрес: не чистіть дані сайту в налаштуваннях браузера і грайте
-      на одному пристрої. Кнопка «У новій вкладці» відкриває ту саму гру з тими самими збереженнями.
+      на одному пристрої. Кнопка «ГРАТИ У НОВІЙ ВКЛАДЦІ» відкриває ту саму гру
+      з тими самими збереженнями.
     </p>
   </div>
 </section>
@@ -600,7 +561,7 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
 <section id="studio">
   <div class="sec-head">
     <div class="sec-kicker">СТУДІЯ</div>
-    <h2 class="sec-title">ХТО ЦЕ ВСЕ ЗРОБИВ</h2>
+    <h2 class="sec-title">РОЗРОБНИК</h2>
   </div>
   <div class="studio">
     <div class="studio-logo">
@@ -645,131 +606,29 @@ footer a:hover{color:var(--acc);border-color:var(--acc)}
   </p>
 </footer>
 
-<!-- ================= КОНСОЛЬ ================= -->
-<div id="console" hidden role="dialog" aria-label="Ігрова консоль">
-  <div class="console-bar">
-    <button id="consoleBack" type="button">← НАЗАД</button>
-    <span id="consoleTitle"></span>
-    <button id="consoleFull" type="button">ПОВНИЙ ЕКРАН</button>
-    <a id="consoleNewTab" href="#" target="_blank" rel="noopener">НОВА ВКЛАДКА</a>
-  </div>
-  <iframe id="consoleFrame" title="Гра LEGEND" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
-</div>
-
+<!-- ================= ПЛАКАТИ ================= -->
 <script>
 (function(){
   "use strict";
-  var GAMES = {
-    legend_v5: {
-      url: "https://lavandaaudit.github.io/legend_v5/",
-      title: "Частина 1 · IBONARIUM: KYIV — THE LAST SIGNAL"
-    },
-    legend2_v2: {
-      url: "https://lavandaaudit.github.io/legend2_v2/",
-      title: "Частина 2 · VIKTOR LEGEND: КАРПАТИ — ФІНАЛ «ВЕРШИНА»"
-    },
-    legend_3_v1: {
-      url: "https://lavandaaudit.github.io/legend_3_v1/",
-      title: "Частина 3 · LEGEND «МОРЕ МОРЕ» — Чорноморськ"
-    }
-  };
-
-  var consoleEl   = document.getElementById("console");
-  var frame       = document.getElementById("consoleFrame");
-  var titleEl     = document.getElementById("consoleTitle");
-  var backBtn     = document.getElementById("consoleBack");
-  var fullBtn     = document.getElementById("consoleFull");
-  var newTabLink  = document.getElementById("consoleNewTab");
-  var current     = null;
-
-  function openConsole(key){
-    var game = GAMES[key];
-    if(!game) return;
-    current = key;
-    titleEl.textContent = game.title;
-    newTabLink.href = game.url;
-    /* iframe створюється тільки зараз — до цього 0 КБ навантаження */
-    frame.src = game.url;
-    consoleEl.hidden = false;
-    document.body.style.overflow = "hidden";
-    try{
-      var u = new URL(window.location.href);
-      u.search = "?game=" + key;
-      history.pushState({game:key}, "", u);
-    }catch(e){}
-  }
-
-  function closeConsole(){
-    if(consoleEl.hidden) return;
-    consoleEl.hidden = true;
-    document.body.style.overflow = "";
-    /* знищуємо гру з пам'яті — нічого не висить у фоні */
-    frame.src = "about:blank";
-    current = null;
-    if(history.state && history.state.game){
-      history.back();
-    }
-  }
-
-  document.querySelectorAll("[data-open]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      openConsole(btn.getAttribute("data-open"));
-    });
-  });
-
-  backBtn.addEventListener("click", closeConsole);
-
-  fullBtn.addEventListener("click", function(){
-    if(document.fullscreenElement){
-      document.exitFullscreen();
-    }else if(consoleEl.requestFullscreen){
-      consoleEl.requestFullscreen();
-    }
-  });
-
-  window.addEventListener("popstate", function(){
-    if(!consoleEl.hidden && !history.state){
-      consoleEl.hidden = true;
-      document.body.style.overflow = "";
-      frame.src = "about:blank";
-      current = null;
-    }
-  });
-
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && !consoleEl.hidden && !document.fullscreenElement){
-      closeConsole();
-    }
-  });
-
-  /* ПЛАКАТИ: 1.jpg · 2.jpg · 3.jpg у корені сайту.
+  /* ПЛАКАТИ: 1.jpg · 2.jpg · 3.jpg · 4.jpg у корені сайту.
      Шукаю по черзі розширення — тож підійде і .jpeg, і великі літери.
      Якщо файл ще не завантажено — лишається заглушка з підказкою. */
-  (function(){
-    var exts = ["jpg","jpeg","JPG","JPEG","png","webp"];
-    document.querySelectorAll(".poster").forEach(function(p){
-      var n    = p.getAttribute("data-poster");
-      var img  = p.querySelector("img");
-      var i    = 0;
-      (function tryNext(){
-        if(i >= exts.length) return;
-        var probe = new Image();
-        probe.onload = function(){
-          img.src = n + "." + exts[i];
-          p.classList.add("has-img");
-        };
-        probe.onerror = function(){ i++; tryNext(); };
-        probe.src = n + "." + exts[i];
-      })();
-    });
-  })();
-
-  /* прямий лінк: /?game=legend_3_v1 — відкриє хаб одразу з грою в консолі */
-  var wanted = new URLSearchParams(window.location.search).get("game");
-  if(wanted && GAMES[wanted]){
-    openConsole(wanted);
-    history.replaceState({game:wanted}, "", window.location.href);
-  }
+  var exts = ["jpg","jpeg","JPG","JPEG","png","webp"];
+  document.querySelectorAll(".poster").forEach(function(p){
+    var n    = p.getAttribute("data-poster");
+    var img  = p.querySelector("img");
+    var i    = 0;
+    (function tryNext(){
+      if(i >= exts.length) return;
+      var probe = new Image();
+      probe.onload = function(){
+        img.src = n + "." + exts[i];
+        p.classList.add("has-img");
+      };
+      probe.onerror = function(){ i++; tryNext(); };
+      probe.src = n + "." + exts[i];
+    })();
+  });
 })();
 </script>
 </body>
